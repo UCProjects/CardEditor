@@ -228,6 +228,16 @@ input, textarea {
   opacity: 0.4;
 }
 
+[data-template="selectRarity"] > div {
+  display: grid;
+  grid-template-columns: repeat(8, 25px);
+  justify-content: center;
+  justify-items: center;
+  align-items: center;
+  column-gap: 10px;
+  margin: 4px 0;
+}
+
 .helper img[data-rarity].active,
 .helper [data-tribe].active {
   opacity: 1;
