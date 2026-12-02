@@ -968,4 +968,24 @@
 {"id":1029,"name":"The Shufflers","image":"The Shufflers","cost":8,"attack":6,"health":4,"rarity":"EPIC_UTY","soul":"","tribes":[],"effects":[],"description":"Magic: Choose a non-DT monster in your hand. Summon a base {{stats|3|3}} copy of it."},
 {"id":1030,"name":"Rude Buster","image":"Rude Buster","cost":2,"rarity":"TOKEN_DR","soul":"","tribes":[],"effects":[["Loop",3]],"description":"Loop (3). Choose a card in your deck to Erase and deal 4 DMG to the highest HP enemy monster. If your deck is empty, turn the copy into {Red Buster}."},
 {"id":1031,"name":"Red Buster","image":"Red Buster","cost":5,"rarity":"TOKEN_DR","soul":"","tribes":[],"effects":[],"description":"Deal 10 DMG."}
+],"enchants":[
+{"key":"blue-bones","name":"Blue Bones","image":"Blue Bones","description":"After the monster here attacks, deal 5 DMG to it, and this effect expires."},
+{"key":"x","name":"X-slot","image":"X-slot","description":"After a monster is summoned here, turn into an O-slot. Turn end: Deal 1 DMG to you."},
+{"key":"a","name":"A-slot","image":"A-slot","description":"After a monster is summoned here, turn into an X-slot. Turn end: Deal 1 DMG to you."},
+{"key":"o","name":"O-slot","image":"O-slot","description":"After a monster is summoned here, turn into an A-slot. Turn end: If all slots are _O-slots_, their effects expire."},
+{"key":"green-tile","name":"Green Tile","image":"Green Tile","description":"After a monster is played here, summon an enemy {Papyrus Statue}, and this effect expires."},
+{"key":"yellow-tile","name":"Yellow Tile","image":"Yellow Tile","description":"After a monster is played here, deal 3 DMG to all other ally monsters, and this effect expires."},
+{"key":"purple-tile","name":"Purple Tile","image":"Purple Tile","description":"After a monster is played here, it is instead summoned for the opponent, and this effect expires."},
+{"key":"orange-tile","name":"Orange Tile","image":"Orange Tile","description":"After a monster is played here, the enemy draws 3 cards, and this effect expires."},
+{"key":"the-flame","name":"The Flame","image":"The Flame","description":"After a monster is played here, deal 2 DMG to it, and this effect expires. Turn end: Deal 2 DMG to you."},
+{"key":"scattering-dust","name":"Scattering Dust","image":"Scattering Dust","counter":2,"description":"Starts with 2 counters. After a monster dies here (except {Pile of Dust}) during the enemy turn, summon a {Pile of Dust} and lose a counter. At 0 counters, this effect expires."},
+{"key":"incinerator","name":"Incinerator","image":"Incinerator","counter":5,"description":"Starts with 5 counters. After a monster is played here, if there is another ally monster, kill the monster played here to give a random ally monster {{stats|+1|+1}} and lose a counter. At 0 counters, this effect expires."},
+{"key":"the-cure","name":"The Cure","image":"The Cure","description":"Turn end: Remove all negative effects from the monster on this slot and give it KR."},
+{"key":"gersons-hammer","name":"Gerson's Hammer","image":"Gerson's Hammer","description":"The monster on this slot deals 1 more DMG to monsters. After it attacks, it gains Haste and can attack again (once per turn). After it dies, summon an exact copy with full HP, and this effect expires."},
+{"key":"soil","name":"Soil","image":"Soil","description":"Turn end: If this slot is empty, summon a {Green Clover} on this slot."},
+{"key":"ambushing-spears","name":"Ambushing Spear","image":"Ambushing Spear","description":"Turn end: This effect expires. If there is a monster on this slot, summon a {{stats|7|7}} {Spear} for the opponent that attacks it."},
+{"key":"spear-of-courage","name":"Spear of Courage","image":"Spear of Courage","description":"The monster here takes 1 less DMG. Turn start: Move this enchantment one slot to the right (loops back at the end)."},
+{"key":"gathering-steam","name":"Gathering Steam","image":"Gathering Steam","description":"Turn end: Gain a counter. After a monster is played here, give it Haste and +1 ATK for every 2 counters and this effect expires."},
+{"key":"photo-shoot","name":"Photo Shoot","image":"Photo Shoot","description":"Turn end: If there is a non-DT monster on all ally _Photo Shoots_, add a copy of the monster here (except {Shuttah}) to your hand with -1 cost and this effect expires."},
+{"key":"splitting-slash","name":"Splitting Slash","image":"Splitting Slash","counter":2,"description":"Monsters cannot be played or summoned here. Starts with 2 counters. Turn end: Lose a counter. At 0, this effect expires."}
 ]}

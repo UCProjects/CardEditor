@@ -320,9 +320,13 @@
     <dialog id="vanilla" class="modal wide" closedby="any">
       <form method="dialog">
         <header>
-          <h2>Vanilla card</h2>
+          <h2>Vanilla</h2>
           <button value="close" class="close material-symbols-outlined" aria-label="Close" data-tip="Close">close</button>
         </header>
+        <div class="tabs" role="tablist">
+          <button type="button" role="tab" data-kind="cards" aria-selected="true">Cards</button>
+          <button type="button" role="tab" data-kind="enchants" aria-selected="false">Enchants</button>
+        </div>
         <div data-select></div>
       </form>
     </dialog>

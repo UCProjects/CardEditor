@@ -23,3 +23,26 @@
 #vanilla .select-list li[data-value] div {
   align-items: center;
 }
+
+#vanilla .tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+#vanilla .tabs [role="tab"] {
+  flex: 1;
+  color: var(--muted);
+  background: none;
+}
+
+#vanilla .tabs [role="tab"]:hover {
+  color: var(--accent-hi);
+  background: none;
+}
+
+#vanilla .tabs [role="tab"][aria-selected="true"] {
+  color: var(--text);
+  background-color: var(--surface);
+  border-color: var(--accent);
+}

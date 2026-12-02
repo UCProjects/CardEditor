@@ -243,8 +243,24 @@ function createConverter({ lang, keywords, statuses = [] }) {
     };
   }
 
+  /** @param {string} key */
+  function convertEnchant(key) {
+    const description = lang[`enchant-${key}-desc`];
+    if (description === undefined) unknown.add(`enchant-${key}-desc`);
+    const name = message(`enchant-${key}`);
+    const counter = Number(description?.match(/Starts with (\d+) counters?/)?.[1]) || undefined;
+    return {
+      key,
+      name,
+      image: name,
+      counter,
+      description: convertText(description).trim(),
+    };
+  }
+
   return {
     convertCard,
+    convertEnchant,
     convertText,
     markup,
     unknown,

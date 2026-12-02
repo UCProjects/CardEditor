@@ -36,11 +36,15 @@ async function run() {
     .map(converter.convertCard)
     .sort((a, b) => a.id - b.id);
 
-  const lines = converted.map((card) => JSON.stringify(card));
-  const file = `{"version":${JSON.stringify(version)},"cards":[\n${lines.join(',\n')}\n]}\n`;
+  const enchants = Object.keys(lang)
+    .filter((key) => key.startsWith('enchant-') && !key.endsWith('-desc'))
+    .map((key) => converter.convertEnchant(key.slice('enchant-'.length)));
+
+  const list = (items) => items.map((item) => JSON.stringify(item)).join(',\n');
+  const file = `{"version":${JSON.stringify(version)},"cards":[\n${list(converted)}\n],"enchants":[\n${list(enchants)}\n]}\n`;
   await fs.writeFile(path.join(data, 'vanilla.json'), file);
 
-  console.log(`Vanilla: ${converted.length} cards (${version})`);
+  console.log(`Vanilla: ${converted.length} cards, ${enchants.length} enchants (${version})`);
   if (converter.unknown.size) console.log(`Unknown: ${[...converter.unknown].join(', ')}`);
   if (converter.markup.size) console.log(`Editor markup in text: ${[...converter.markup].join(' | ')}`);
 }

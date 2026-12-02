@@ -1,6 +1,6 @@
 import Renderer from './BaseRenderer.js';
 import { events, get, init } from '../elements/registry.js';
-import { Elements } from '../elements/types.js';
+import { Elements, TextSizes } from '../elements/types.js';
 import editor from '../editor/editor.js';
 import { tryOrErrorSync } from '../toast/index.js';
 import { loadStyle } from '../utils/funcs.js';
@@ -132,7 +132,7 @@ export default class GroupRenderer extends Renderer {
       this.#newElement(card);
     });
     this.on(Elements.Text, () => this.#newElement(init({ type: Elements.Text })));
-    this.on(Elements.Enchant, () => this.#newElement(init({ type: Elements.Enchant })));
+    this.on(Elements.Enchant, () => this.#newElement(init({ type: Elements.Enchant, size: TextSizes.Short })));
     this.on('archived', (trash = false) => {
       this.unload();
       this.element.emit(get(this.element.id) && !trash ? 'archived' : 'delete');

@@ -14,6 +14,7 @@ const lang = {
   'artifact-name-46': 'FREE KROMER',
   'artifact-name-76': 'Doki',
   'enchant-x': '{{PLURAL:$1|X-slot|X-slots}}',
+  'enchant-x-desc': 'After a monster is summoned here, turn into an {{ENCHANT:X|1}}. {{KW:TURN_END}}: Deal 1 {{DMG}} to you.',
   'rarity-determination': 'DT',
   'soul-justice': 'Justice',
   'stat-hp': 'HP',
@@ -176,5 +177,31 @@ describe('convertCard', () => {
     const { convertCard } = converter();
     expect(convertCard({ ...monster, rarity: 'STORY' }).rarity).toBe('STORY');
     expect(convertCard({ ...monster, rarity: 'STORY', extension: 'DELTARUNE' }).rarity).toBe('STORY_DR');
+  });
+});
+
+describe('convertEnchant', () => {
+  it('converts an enchant with its image named after it', () => {
+    expect(converter().convertEnchant('x')).toEqual({
+      key: 'x',
+      name: 'X-slot',
+      image: 'X-slot',
+      description: 'After a monster is summoned here, turn into an X-slot. Turn end: Deal 1 DMG to you.',
+    });
+  });
+
+  it('reads the starting counter from the description', () => {
+    const convert = createConverter({
+      lang: { 'enchant-dust': 'Dust', 'enchant-dust-desc': 'Starts with 2 counters. Turn end: Lose a counter.' },
+      keywords: [],
+    });
+    expect(convert.convertEnchant('dust').counter).toBe(2);
+    expect(converter().convertEnchant('x').counter).toBeUndefined();
+  });
+
+  it('reports a missing description', () => {
+    const convert = converter();
+    expect(convert.convertEnchant('nope').description).toBe('');
+    expect(convert.unknown).toContain('enchant-nope-desc');
   });
 });
