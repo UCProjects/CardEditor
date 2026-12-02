@@ -11,6 +11,12 @@ dialog.modal.wide {
   width: min(560px, calc(100% - 2rem));
 }
 
+@media only screen and (min-width: 641px) {
+  dialog.modal {
+    margin-block: 5dvh auto;
+  }
+}
+
 dialog.modal::backdrop {
   backdrop-filter: blur(3px);
 }
