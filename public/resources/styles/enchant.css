@@ -1,8 +1,3 @@
-.group .element.enchant {
-  grid-column: span 2;
-  justify-self: stretch;
-}
-
 .element.enchant .enchant {
   border: 2px solid var(--border);
   height: -webkit-fill-available;

@@ -1,16 +1,13 @@
 import TextRenderer from '../render/TextRenderer.js';
-import BaseElement from './CounterElement.js';
-import { Elements, TextSizes } from './types.js';
+import PanelElement from './PanelElement.js';
+import { Elements } from './types.js';
 import { ImageType } from '../imageBank.js';
 
-export default class TextElement extends BaseElement {
+export default class TextElement extends PanelElement {
   rarity;
-  /** @type {TextSizes[keyof TextSizes]} */
-  #size;
 
   constructor({
       rarity = '',
-      size,
       ...rest
     } = {}) {
     super({
@@ -19,31 +16,13 @@ export default class TextElement extends BaseElement {
       type: Elements.Text,
     });
     this.rarity = rarity;
-    this.size = size;
   }
 
   get imageType() {
     return ImageType.Artifact;
   }
 
-  get size() {
-    return this.#size || undefined;
-  }
-
-  set size(size = '') {
-    if (!Object.values(TextSizes).includes(size)) return;
-    this.#size = size;
-  }
-
   newRenderer() {
     return new TextRenderer(this);
-  }
-
-  toJSON() {
-    const { size } = this;
-    return {
-      ...super.toJSON(),
-      size,
-    };
   }
 }

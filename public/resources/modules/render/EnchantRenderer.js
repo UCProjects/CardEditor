@@ -1,5 +1,5 @@
 import { loadStyle } from '../utils/funcs.js';
-import Renderer from './ImageRenderer.js';
+import Renderer from './PanelRenderer.js';
 
 loadStyle('/resources/styles/enchant.css');
 

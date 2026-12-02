@@ -3,7 +3,7 @@
   --ARTIFACT: var(--COMMON);
 }
 
-.element.text {
+.element:is(.text, .enchant) {
   --sizes: 3;
 }
 
@@ -15,31 +15,31 @@
   --ARTIFACT: var(--TOKEN);
 }
 
-.group .element.text {
+.group .element:is(.text, .enchant) {
   grid-column: span 4;
   justify-self: stretch;
 }
 
-.group .element.text.short {
+.group .element:is(.text, .enchant).short {
   grid-column: span 2;
 }
 
-.group .element.text.stretch {
+.group .element:is(.text, .enchant).stretch {
   grid-column: 1 / -1;
 }
 
 @media only screen and (max-width: 865px) {
-  .group .element.text {
+  .group .element:is(.text, .enchant) {
     grid-column: span 2;
   }
 
-  .group .element.text.short {
+  .group .element:is(.text, .enchant).short {
     grid-column: span 1;
   }
 }
 
 @media only screen and (max-width: 525px) {
-  .element.text {
+  .element:is(.text, .enchant) {
     --sizes: 2;
   }
 }

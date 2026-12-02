@@ -1,9 +1,9 @@
 import EnchantRenderer from '../render/EnchantRenderer.js';
-import CounterElement from './CounterElement.js';
+import PanelElement from './PanelElement.js';
 import { Elements } from './types.js';
 import { ImageType } from '../imageBank.js';
 
-export default class EnchantElement extends CounterElement {
+export default class EnchantElement extends PanelElement {
   constructor(props = {}) {
     super({
       name: 'Enchant',

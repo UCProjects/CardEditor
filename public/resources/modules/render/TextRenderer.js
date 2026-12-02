@@ -1,32 +1,14 @@
-import { save as saveElement } from '../elements/registry.js';
-import { Rarities, TextSizes } from '../elements/types.js';
+import { Rarities } from '../elements/types.js';
 import { loadStyle } from '../utils/funcs.js';
 import { isHashHex } from '../utils/color.js';
-import Renderer from './ImageRenderer.js';
+import Renderer from './PanelRenderer.js';
 
 loadStyle('/resources/styles/text.css');
-
-const NextSize = {
-  [TextSizes.Normal]: TextSizes.Stretch,
-  [TextSizes.Stretch]: TextSizes.Short,
-  [TextSizes.Short]: TextSizes.Normal,
-};
 
 export default class TextRenderer extends Renderer {
   /** @type {import('../elements/TextElement.js').default} */
   get element() {
     return super.element;
-  }
-
-  resize() {
-    const classes = this.container.classList;
-    classes.remove(TextSizes.Short, TextSizes.Stretch);
-    const { size } = this.element;
-    if (size) classes.add(size);
-  }
-
-  size() {
-    this.resize();
   }
 
   rarity() {
@@ -42,23 +24,6 @@ export default class TextRenderer extends Renderer {
 
   render() {
     super.render();
-    this.resize();
     this.rarity();
-  }
-
-  #nextSize() {
-    const { size = TextSizes.Normal } = this.element;
-    const sizes = Number(getComputedStyle(this.container).getPropertyValue('--sizes')) || 3;
-    if (sizes > 2 || size === TextSizes.Short) return NextSize[size];
-    return TextSizes.Short;
-  }
-
-  /** @param {HTMLDivElement} menu  */
-  bindMenu(menu) {
-    super.bindMenu(menu);
-    menu.querySelector('[data-tip="Resize"]').addEventListener('click', () => {
-      this.element.emit('update', { size: this.#nextSize() });
-      saveElement(this.element);
-    });
   }
 }
