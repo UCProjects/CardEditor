@@ -6,6 +6,7 @@ import { swap } from './utils/array.js';
 /** @typedef {import('./elements/GroupElement.js').default} GroupElement */
 
 const options = {
+  distance: 5,
   mirror: { constrainDimensions: true },
   exclude: { plugins: [Draggable.Plugins.Focusable, Draggable.Plugins.Announcement] },
 };

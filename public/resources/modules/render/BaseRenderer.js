@@ -113,6 +113,13 @@ function bindMenu(renderer, menu) {
     open(e);
   });
 
+  source.addEventListener('dblclick', (e) => {
+    if (isArchiveOpen() || menu.contains(e.target)) return;
+    menu.hidePopover();
+    document.getSelection()?.removeAllRanges();
+    editor.open(renderer);
+  });
+
   // Remove mismatched buttons
   menu.querySelectorAll('[data-type]').forEach((el) => {
     if (!el.dataset.type.split(',').includes(type)) el.remove();

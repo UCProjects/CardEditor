@@ -1,11 +1,16 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import EventEmitter from '../utils/EventEmitter.js';
 
-const { register, save } = vi.hoisted(() => ({ register: vi.fn(), save: vi.fn() }));
+const { register, save, editor, archive } = vi.hoisted(() => ({
+  register: vi.fn(),
+  save: vi.fn(),
+  editor: { open: vi.fn() },
+  archive: { open: false },
+}));
 
-vi.mock('../editor/editor.js', () => ({ default: {} }));
+vi.mock('../editor/editor.js', () => ({ default: editor }));
 vi.mock('../3rdparty/saveImage.js', () => ({ default: vi.fn() }));
-vi.mock('../archive/index.js', () => ({ isOpen: () => false }));
+vi.mock('../archive/index.js', () => ({ isOpen: () => archive.open }));
 vi.mock('../transfer.js', () => ({ copyElement: vi.fn(), exportElement: vi.fn() }));
 vi.mock('./util.js', () => ({ getHTMLDescription: (text) => text }));
 vi.mock('../elements/registry.js', () => ({ register, save }));
@@ -61,5 +66,44 @@ describe('BaseRenderer', () => {
     const renderer = new BaseRenderer(createElement());
     expect(rendererOf(renderer.container)).toBe(renderer);
     expect(rendererOf(document.createElement('div'))).toBeUndefined();
+  });
+
+  describe('double click', () => {
+    function dblclick(target) {
+      target.dispatchEvent(new MouseEvent('dblclick', { bubbles: true }));
+    }
+
+    function withMenu() {
+      const renderer = new BaseRenderer(createElement());
+      document.body.append(renderer.container);
+      const menu = renderer.addMenu();
+      menu.hidePopover = vi.fn();
+      return { renderer, menu };
+    }
+
+    beforeEach(() => {
+      editor.open.mockClear();
+      archive.open = false;
+    });
+
+    it('closes the menu and opens the editor', () => {
+      const { renderer, menu } = withMenu();
+      dblclick(renderer.container);
+      expect(menu.hidePopover).toHaveBeenCalled();
+      expect(editor.open).toHaveBeenCalledWith(renderer);
+    });
+
+    it('ignores double clicks inside the menu', () => {
+      const { menu } = withMenu();
+      dblclick(menu.querySelector('button'));
+      expect(editor.open).not.toHaveBeenCalled();
+    });
+
+    it('ignores double clicks while the archive is open', () => {
+      const { renderer } = withMenu();
+      archive.open = true;
+      dblclick(renderer.container);
+      expect(editor.open).not.toHaveBeenCalled();
+    });
   });
 });
