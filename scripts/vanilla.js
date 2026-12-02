@@ -214,9 +214,7 @@ function createConverter({ lang, keywords, statuses = [] }) {
 
   /** @param {string} key */
   function tribe(key) {
-    if (key === 'ALL') return 'all';
-    const name = message(`tribe-${clean(key)}`, 2);
-    return (name.endsWith('s') ? name.slice(0, -1) : name).toLowerCase();
+    return key.replaceAll('_', ' ').toLowerCase();
   }
 
   /** @param {{ name: string; counter: number; displayCounter: boolean; }} status */
@@ -235,7 +233,7 @@ function createConverter({ lang, keywords, statuses = [] }) {
       image: card.name,
       cost: card.cost,
       ...(monster ? { attack: card.attack, health: card.hp } : {}),
-      rarity: card.rarity === 'STORY' ? '' : `${card.rarity}${extensions[card.extension] ?? ''}`,
+      rarity: `${card.rarity}${extensions[card.extension] ?? ''}`,
       soul: card.soul?.name ?? '',
       tribes: (card.tribes ?? []).map(tribe),
       effects: (card.statuses ?? [])

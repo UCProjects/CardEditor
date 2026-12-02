@@ -150,7 +150,7 @@ describe('convertCard', () => {
       health: 4,
       rarity: 'BASE',
       soul: '',
-      tribes: ['royal guard', 'frog'],
+      tribes: ['royal guard', 'froggit'],
       effects: ['Taunt', ['Loop', 2]],
       description: 'Taunt. \\Turn end: Paralyze its killer.',
     });
@@ -172,7 +172,9 @@ describe('convertCard', () => {
     expect(card.soul).toBe('BRAVERY');
   });
 
-  it('drops the story rarity', () => {
-    expect(converter().convertCard({ ...monster, rarity: 'STORY' }).rarity).toBe('');
+  it('keeps the story rarity', () => {
+    const { convertCard } = converter();
+    expect(convertCard({ ...monster, rarity: 'STORY' }).rarity).toBe('STORY');
+    expect(convertCard({ ...monster, rarity: 'STORY', extension: 'DELTARUNE' }).rarity).toBe('STORY_DR');
   });
 });
