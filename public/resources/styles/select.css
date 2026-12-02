@@ -129,3 +129,13 @@
   height: 20px;
   margin-right: 5px;
 }
+
+.select-wrapper li[data-value] div .layers {
+  display: grid;
+  margin-right: 5px;
+}
+
+.select-wrapper li[data-value] div .layers img {
+  grid-area: 1 / 1;
+  margin-right: 0;
+}

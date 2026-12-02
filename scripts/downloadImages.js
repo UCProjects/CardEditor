@@ -121,8 +121,40 @@ async function downloadEffects() {
   return failed;
 }
 
+const enchantLayers = ['backgrounds', 'overlays'];
+
+function enchantFile(key) {
+  return key.split('-').map((part) => part[0].toUpperCase() + part.slice(1)).join('');
+}
+
+function singular(text) {
+  return text.replace(/^\{\{PLURAL:\$1\|([^|}]*)\|.*\}\}$/, '$1');
+}
+
+async function getEnchants() {
+  const res = await fetch(`${DOMAIN}/translation/en.json`);
+  if (!res.ok) throw new Error(`Translation: HTTP ${res.status}`);
+  const lang = await res.json();
+  return Object.fromEntries(Object.entries(lang)
+    .filter(([key]) => key.startsWith('enchant-') && !key.endsWith('-desc'))
+    .map(([key, value]) => [singular(value), enchantFile(key.slice('enchant-'.length))]));
+}
+
+async function downloadEnchants(files) {
+  const jobs = enchantLayers.flatMap((layer) => files.map((file) => ({ layer, file })));
+  await Promise.all(enchantLayers.map((layer) => fs.mkdir(join(base, 'images', 'enchants', layer), { recursive: true })));
+  const results = await mapLimit(jobs, CONCURRENCY, ({ layer, file }) => download(
+    `${DOMAIN}/images/enchants/${layer}/${file}.png`,
+    resolve(base, 'images', 'enchants', layer, `${file}.png`),
+  ));
+  const failed = results.filter((ok) => !ok).length;
+  console.log(`Enchants: ${jobs.length - failed} saved, ${failed} failed`);
+  return failed;
+}
+
 async function run() {
   await loadEtags();
+  const enchants = await getEnchants();
   const res = await getAllCards();
   if (!res.ok) throw new Error(`AllCards: HTTP ${res.status}`);
 
@@ -135,16 +167,18 @@ async function run() {
 
   console.log(`Cards: ${parsed.length}, effects: ${effects.size}`);
 
-  const [, , avatarsFailed, effectsFailed] = await Promise.all([
+  const [, , , avatarsFailed, effectsFailed, enchantsFailed] = await Promise.all([
     updateFile(resolve(base, 'data', 'avatars.json'), avatars),
     updateFile(resolve(base, 'data', 'status.json'), [...effects.values()]),
+    updateFile(resolve(base, 'data', 'enchants.json'), enchants),
     downloadAvatars(Object.values(avatars)),
     downloadEffects(),
+    downloadEnchants(Object.values(enchants)),
   ]);
 
   await saveEtags();
 
-  const failed = avatarsFailed + effectsFailed;
+  const failed = avatarsFailed + effectsFailed + enchantsFailed;
   if (failed) throw new Error(`${failed} download(s) failed`);
 }
 

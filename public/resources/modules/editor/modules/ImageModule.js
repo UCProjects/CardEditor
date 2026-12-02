@@ -1,18 +1,26 @@
-import { add, hasFile, getURL, save, getName } from '../../imageBank.js';
+import { add, hasFile, getLayers, getURL, save, getName } from '../../imageBank.js';
 import Select from '../../select/index.js';
 import { img, span } from '../../utils/html.js';
 import { clampNumber, positiveInputListener } from '../../utils/funcs.js';
 import Module from '../Module.js';
 
 export default class ImageModule extends Module {
+  /** @type {import('../../imageBank.js').ImageTypes} */
+  static #type;
+
   static #select = new Select(document.querySelector('#editor [data-editing="image"] [data-select]'), {
     renderer(opt, label) {
       if (['url', 'upload'].includes(opt)) {
         return span(label);
       }
       const div = document.createElement('div');
-      const url = getURL(opt);
-      if (url) div.append(img(url));
+      const layers = getLayers(opt, ImageModule.#type).filter(Boolean);
+      if (layers.length) {
+        const stack = document.createElement('span');
+        stack.classList.add('layers');
+        stack.append(...layers.map(img));
+        div.append(stack);
+      }
       div.append(span(label));
       return div;
     },
@@ -28,6 +36,7 @@ export default class ImageModule extends Module {
 
     const { container, instance, element, signal } = this;
     const select = ImageModule.#select;
+    ImageModule.#type = element.imageType;
 
     function update(value) {
       instance.update(value, 'image');

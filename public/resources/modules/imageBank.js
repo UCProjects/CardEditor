@@ -6,6 +6,7 @@ import { set as setImage, remove as removeImage } from './utils/imageDB.js';
 
 export const ready = Promise.all([
   fetchAvatars(),
+  fetchEnchants(),
 ]);
 
 export const events = new EventEmitter();
@@ -37,6 +38,8 @@ export const ImageType = Object.freeze({
 
 /** @type {Map<string, string>} */
 const avatars = new Map();
+/** @type {Map<string, string>} */
+const enchants = new Map();
 /** @type {Map<string, ImageStore>} */
 const images = new Map();
 
@@ -97,8 +100,10 @@ export function getName(id) {
 export function getAll(type, strict = false) {
   if (!type) return Object.fromEntries(images.entries());
   const includeAvatars = type === ImageType.Avatar;
+  const includeEnchants = type === ImageType.Enchant;
   return Object.fromEntries([
     ...(includeAvatars ? avatars.entries() : []),
+    ...(includeEnchants ? enchants.entries() : []),
     ...images.entries(),
   ].filter(([, value]) => (
     typeof value === 'string' ||
@@ -119,6 +124,9 @@ export function getURL(id, ofType, strict = false) {
   if (avatars.has(id) && (!ofType || ofType === ImageType.Avatar)) {
     return `/resources/images/avatars/${avatars.get(id)}.png`;
   }
+  if (enchants.has(id) && (!ofType || ofType === ImageType.Enchant)) {
+    return enchantLayer(id, 'backgrounds');
+  }
   const store = images.get(id) || {};
   const { src = '', type, file } = store;
   if (ofType && (type ? type !== ofType : strict)) return '';
@@ -129,6 +137,22 @@ export function getURL(id, ofType, strict = false) {
     return url;
   }
   return '';
+}
+
+/**
+ * @param {string} id
+ * @param {ImageTypes} [ofType]
+ * @returns {string[]}
+ */
+export function getLayers(id, ofType) {
+  if (enchants.has(id) && (!ofType || ofType === ImageType.Enchant)) {
+    return [enchantLayer(id, 'backgrounds'), enchantLayer(id, 'overlays')];
+  }
+  return [getURL(id, ofType)];
+}
+
+function enchantLayer(id, layer) {
+  return `/resources/images/enchants/${layer}/${enchants.get(id)}.png`;
 }
 
 export function hasFile(id, file) {
@@ -149,5 +173,12 @@ async function fetchAvatars() {
   const data = await loadResource('avatars');
   Object.entries(data).forEach(([key, value]) => {
     avatars.set(key, value);
+  });
+}
+
+async function fetchEnchants() {
+  const data = await loadResource('enchants');
+  Object.entries(data).forEach(([key, value]) => {
+    enchants.set(key, value);
   });
 }
