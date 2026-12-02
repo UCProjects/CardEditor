@@ -60,8 +60,12 @@ export default class GroupRenderer extends Renderer {
     });
   }
 
-  /** @param {import('../elements/BaseElement.js').default} element */
-  #newElement(element, edit = true) {
+  /**
+   * @param {import('../elements/BaseElement.js').default} element
+   * @param {boolean} [edit]
+   * @param {boolean} [keep]
+   */
+  #newElement(element, edit = true, keep = false) {
     const { content } = this.element;
     content.push(element.id);
 
@@ -75,7 +79,7 @@ export default class GroupRenderer extends Renderer {
     const editController = new AbortController();
     editor.on('save', () => {
       editController.abort();
-      render.emit('save');
+      if (keep) render.emit('save');
       this.emit('save');
     }, { signal: editController.signal });
     editor.on('close', () => {
@@ -140,7 +144,7 @@ export default class GroupRenderer extends Renderer {
     this.query('.buttons button.text').addEventListener('click', () => this.emit(Elements.Text));
     this.query('.buttons button.vanilla').addEventListener('click', async () => {
       const card = await pickVanilla();
-      if (card) this.#newElement(init(card));
+      if (card) this.#newElement(init(card), true, true);
     });
   }
 }
