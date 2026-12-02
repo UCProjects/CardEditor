@@ -60,6 +60,12 @@ export function hasValue(obj, ...values) {
   return contains(Object.values(obj), values);
 }
 
+/** @param {InputEvent} e */
+export function positiveInputListener(e) {
+  if (e.inputType.startsWith('deleteContent')) return;
+  if (!/^\d+$/.test(e.data)) e.preventDefault();
+}
+
 export function clampNumber(number, max = 999, min = 0) {
   return Math.min(Math.max(min, Number(number)), max);
 }

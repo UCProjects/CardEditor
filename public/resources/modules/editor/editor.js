@@ -1,6 +1,7 @@
 import EventEmitter from '../utils/EventEmitter.js';
 import CardModule from './modules/CardModule.js';
 import TextModule from './modules/TextModule.js';
+import EnchantModule from './modules/EnchantModule.js';
 import GroupModule from './modules/GroupModule.js';
 import { loadStyle } from '../utils/funcs.js';
 import settings, { Settings } from '../settings.js';
@@ -48,7 +49,7 @@ function setActive(key) {
 function setType(type) {
   editor.dataset.type = type;
   editor.querySelectorAll('[data-type]').forEach(el => {
-    el.classList.toggle('active', el.dataset.type === type);
+    el.classList.toggle('active', el.dataset.type.split(',').includes(type));
   });
 }
 
@@ -61,6 +62,7 @@ class Editor extends EventEmitter {
 
   #module = Object.freeze({
     card: new CardModule(this),
+    enchant: new EnchantModule(this),
     group: new GroupModule(this),
     text: new TextModule(this),
   });

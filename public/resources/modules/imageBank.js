@@ -13,6 +13,7 @@ export const events = new EventEmitter();
 export const ImageType = Object.freeze({
   Avatar: 'avatar',
   Artifact: 'artifact',
+  Enchant: 'enchant',
   Effect: 'effect',
   Rarity: 'rarity',
   Tribe: 'tribe',

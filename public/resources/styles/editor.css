@@ -91,6 +91,7 @@ input, textarea {
 
 #editor[data-type="group"] .preview,
 #editor[data-type="text"] .preview,
+#editor[data-type="enchant"] .preview,
 .editor-wrapper > .extended {
   grid-column: 1 / -1;
 }
@@ -259,7 +260,8 @@ fieldset.rarity {
 }
 
 #editor .element.group,
-#editor .element.text {
+#editor .element.text,
+#editor .element.enchant {
   max-width: -moz-available;
   max-width: -webkit-fill-available;
   max-width: stretch;

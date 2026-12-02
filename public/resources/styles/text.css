@@ -70,3 +70,26 @@
   max-width: 40px;
   max-height: 40px;
 }
+
+.element.text .artifact .image {
+  position: relative;
+}
+
+.element.text .artifact .counter {
+  position: absolute;
+  top: 0;
+  left: 0;
+  min-width: 12px;
+  height: 12px;
+  padding: 0 2px;
+  box-sizing: border-box;
+  border-radius: 10px;
+  background-color: rgba(0, 0, 0, 0.8);
+  color: var(--text);
+  font: bold 10px/12px "Segoe UI", sans-serif;
+  text-align: center;
+}
+
+.element.text .artifact .counter:empty {
+  display: none;
+}

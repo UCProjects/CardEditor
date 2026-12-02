@@ -1,6 +1,7 @@
 import CardRenderer from '../render/CardRenderer.js';
 import BaseElement from './ImageElement.js';
 import { Elements } from './types.js';
+import { ImageType } from '../imageBank.js';
 
 export default class CardElement extends BaseElement {
   /** @type {number | undefined} */
@@ -39,6 +40,10 @@ export default class CardElement extends BaseElement {
     this.rarity = rarity;
     this.soul = soul;
     this.tribes.push(...tribes);
+  }
+
+  get imageType() {
+    return ImageType.Avatar;
   }
 
   get attack() {

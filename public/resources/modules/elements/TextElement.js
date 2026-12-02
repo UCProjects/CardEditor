@@ -1,6 +1,7 @@
 import TextRenderer from '../render/TextRenderer.js';
-import BaseElement from './ImageElement.js';
+import BaseElement from './CounterElement.js';
 import { Elements, TextSizes } from './types.js';
+import { ImageType } from '../imageBank.js';
 
 export default class TextElement extends BaseElement {
   rarity;
@@ -19,6 +20,10 @@ export default class TextElement extends BaseElement {
     });
     this.rarity = rarity;
     this.size = size;
+  }
+
+  get imageType() {
+    return ImageType.Artifact;
   }
 
   get size() {

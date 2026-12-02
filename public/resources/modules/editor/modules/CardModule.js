@@ -1,7 +1,7 @@
 import { getAll, getURL, ImageType } from '../../imageBank.js';
 import settings, { Settings } from '../../settings.js';
 import { asArray } from '../../utils/array.js';
-import { clampNumber } from '../../utils/funcs.js';
+import { clampNumber, positiveInputListener } from '../../utils/funcs.js';
 import { isHashHex } from '../../utils/color.js';
 import { Souls } from '../../elements/types.js';
 import { FrameSkins, frameId, parseFrame, Shiny } from '../../frames.js';
@@ -16,12 +16,6 @@ function updateActive(from, to) {
 
 /** @type {HTMLTemplateElement} */
 const effectRow = document.getElementById('effectRow');
-
-/** @param {InputEvent} e  */
-function positiveInputListener(e) {
-  if (e.inputType.startsWith('deleteContent')) return;
-  if (!/^\d+$/.test(e.data)) e.preventDefault();
-}
 
 
 export default class CardModule extends Module {

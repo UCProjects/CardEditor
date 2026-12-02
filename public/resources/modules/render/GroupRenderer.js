@@ -132,6 +132,7 @@ export default class GroupRenderer extends Renderer {
       this.#newElement(card);
     });
     this.on(Elements.Text, () => this.#newElement(init({ type: Elements.Text })));
+    this.on(Elements.Enchant, () => this.#newElement(init({ type: Elements.Enchant })));
     this.on('archived', (trash = false) => {
       this.unload();
       this.element.emit(get(this.element.id) && !trash ? 'archived' : 'delete');
@@ -142,6 +143,7 @@ export default class GroupRenderer extends Renderer {
     this.query('.buttons button.monster').addEventListener('click', () => this.emit(Elements.Card, true));
     this.query('.buttons button.spell').addEventListener('click', () => this.emit(Elements.Card));
     this.query('.buttons button.text').addEventListener('click', () => this.emit(Elements.Text));
+    this.query('.buttons button.enchant').addEventListener('click', () => this.emit(Elements.Enchant));
     this.query('.buttons button.vanilla').addEventListener('click', async () => {
       const card = await pickVanilla();
       if (card) this.#newElement(init(card), true, true);

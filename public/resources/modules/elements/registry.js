@@ -2,6 +2,7 @@ import { uuidValidateV4 } from '../3rdparty/uuid.js';
 import BaseElement from './BaseElement.js';
 import Text from './TextElement.js';
 import Card from './CardElement.js';
+import Enchant from './EnchantElement.js';
 import Group from './GroupElement.js';
 import { Elements } from './types.js';
 import { getElement, removeElement, setElement } from '../utils/storage.js';
@@ -40,6 +41,7 @@ export function getAll() {
 export function init(props) {
   switch (props.type) {
     case Elements.Card: return new Card(props);
+    case Elements.Enchant: return new Enchant(props);
     case Elements.Group: return new Group(props);
     case Elements.Text: return new Text(props);
     default: {

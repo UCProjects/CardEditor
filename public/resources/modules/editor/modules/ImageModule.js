@@ -1,7 +1,7 @@
-import { Elements } from '../../elements/types.js';
-import { add, hasFile, getURL, ImageType, save, getName } from '../../imageBank.js';
+import { add, hasFile, getURL, save, getName } from '../../imageBank.js';
 import Select from '../../select/index.js';
 import { img, span } from '../../utils/html.js';
+import { clampNumber, positiveInputListener } from '../../utils/funcs.js';
 import Module from '../Module.js';
 
 export default class ImageModule extends Module {
@@ -93,7 +93,7 @@ export default class ImageModule extends Module {
         if (!upload) return;
         const id = add({
           file: upload,
-          type: element.type === Elements.Card ? ImageType.Avatar : ImageType.Artifact,
+          type: element.imageType,
         });
         select.options = this.#getOptions();
         select.value = id;
@@ -105,6 +105,17 @@ export default class ImageModule extends Module {
         const id = element.image;
         if (!hasFile(id, pendingFile)) return;
         save(id);
+      }, { signal });
+    }
+
+    if ('counter' in element) {
+      const input = container.querySelector('input[name="counter"]');
+      input.value = element.counter || '';
+      input.addEventListener('beforeinput', positiveInputListener, { signal });
+      input.addEventListener('input', () => {
+        const value = clampNumber(input.value || 0, 99);
+        input.value = value || '';
+        instance.update(value, 'counter');
       }, { signal });
     }
 

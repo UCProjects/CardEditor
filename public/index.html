@@ -94,7 +94,7 @@
       <section class="editor-wrapper">
         <header class="flex">
           <span>
-            Editing <span data-type="group">Group</span><span data-type="card">Card</span><span data-type="text">Artifact</span>
+            Editing <span data-type="group">Group</span><span data-type="card">Card</span><span data-type="text">Artifact</span><span data-type="enchant">Enchant</span>
           </span>
           <button class="material-icons swap" aria-label="Swap preview and keywords">swap_horiz</button>
           <div class="flex">
@@ -162,6 +162,7 @@
             <fieldset>
               <legend data-type="card">Avatar</legend>
               <legend data-type="text">Image</legend>
+              <legend data-type="enchant">Image</legend>
               <div data-select></div>
             </fieldset>
             <fieldset name="upload" class="hidden external" >
@@ -173,6 +174,10 @@
               <legend>Link</legend>
               <input name="url" type="url" pattern="https?://.*|blob:" placeholder="https://example.com" autocomplete="off" />
               <div class="warn hidden">Failed to load image</div>
+            </fieldset>
+            <fieldset class="external" data-type="text,enchant">
+              <legend>Counter</legend>
+              <input type="number" name="counter" min="0" max="99" />
             </fieldset>
           </div>
           <div data-editing="effects">
@@ -379,6 +384,7 @@
       <button class="monster"><img src="./resources/tribes/MONSTER.png" alt="Monster" draggable="false"> Monster</button>
       <button class="spell"><img src="./resources/images/SPELL.png" alt="Spell" draggable="false"> Spell</button>
       <button class="text"><img src="./resources/images/TEXT.png" alt="Artifact" draggable="false"> Artifact</button>
+      <button class="enchant"><img src="./resources/images/ENCHANT.png" alt="Enchant" draggable="false"> Enchant</button>
       <button class="vanilla"><span class="material-symbols-outlined" aria-hidden="true">library_add</span> Vanilla</button>
     </template>
     <template id="menu">
@@ -438,6 +444,24 @@
         <div class="content">
           <div class="image" data-editable="image">
             <img src="" draggable="false" />
+            <span class="counter"></span>
+          </div>
+          <div class="description" data-editable="description"></div>
+        </div>
+      </div>
+    </template>
+    <template id="enchant">
+      <div class="enchant handlee">
+        <header data-editable="name">
+          <span class="name"></span>
+        </header>
+        <div class="content">
+          <div class="slot">
+            <div class="image" data-editable="image">
+              <img src="" draggable="false" />
+            </div>
+            <img class="icon" src="./resources/images/ENCHANT.png" alt="" draggable="false" />
+            <span class="counter"></span>
           </div>
           <div class="description" data-editable="description"></div>
         </div>

@@ -1,5 +1,6 @@
 export const Elements = Object.freeze({
   Card: 'card',
+  Enchant: 'enchant',
   Group: 'group',
   Text: 'text',
 });
