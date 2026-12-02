@@ -45,6 +45,26 @@
 .COMMON { color: var(--COMMON) }
 .BASE { color: var(--BASE); }
 
+.tropical {
+  background: linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  text-shadow: none;
+  animation: tropical 4s linear infinite;
+}
+
+@keyframes tropical {
+  from { background-position: 0% center; }
+  to { background-position: 200% center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tropical { animation: none; }
+}
+
 .selectable { cursor: pointer; }
 
 .switchLeft, .switchRight {

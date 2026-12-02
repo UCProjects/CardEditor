@@ -8,6 +8,20 @@ const colorRegex = /(?<!{){(?!{)([^;|}]*)[^}]*[;|]([^}]*)}/g; // /\{color:([^}]+
 const highlightRegex = /(?<!{){(?!{)([^|}]+)}/g;
 const commandRegex = /{{([^}]*)}}/g;
 
+const styles = {
+  tropical: 'tropical',
+  red: 'DETERMINATION',
+  yellow: 'gold',
+  blue: 'RARE',
+  bravery: 'BRAVERY',
+  determination: 'DETERMINATION',
+  integrity: 'INTEGRITY',
+  justice: 'JUSTICE',
+  kindness: 'KINDNESS',
+  patience: 'PATIENCE',
+  perseverance: 'PERSEVERANCE',
+};
+
 const commands = {
   // image() {},
   stats(args) {
@@ -24,7 +38,18 @@ const commands = {
   switch([text, direction = 'left']) {
     if (!text) return '';
     return `<span class="switch${direction.startsWith('r') ? 'Right' : 'Left'}">${text}</span>`;
-  }
+  },
+  'switch_left'([, text]) {
+    return commands.switch([text, 'left']);
+  },
+  'switch_right'([, text]) {
+    return commands.switch([text, 'right']);
+  },
+  style([name = '', text = '']) {
+    const key = name.trim().toLowerCase();
+    if (!hasKey(styles, key)) return text;
+    return `<span class="${styles[key]}">${text}</span>`;
+  },
 };
 
 const classes = {
