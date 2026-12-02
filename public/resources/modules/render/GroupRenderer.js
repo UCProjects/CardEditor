@@ -75,6 +75,7 @@ export default class GroupRenderer extends Renderer {
     const editController = new AbortController();
     editor.on('save', () => {
       editController.abort();
+      render.emit('save');
       this.emit('save');
     }, { signal: editController.signal });
     editor.on('close', () => {
