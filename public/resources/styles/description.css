@@ -23,7 +23,10 @@
   --RIGHT: rgba(255, 0, 0, 0.4);
 }
 
-.underline { text-decoration: underline; }
+.underline {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
 .RARE { color: var(--RARE); }
 .COST { color: var(--COST); }
 .gold { color: var(--GOLD) }
