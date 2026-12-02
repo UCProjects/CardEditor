@@ -6,7 +6,7 @@ const underlineRegex = new Builder(() => new RegExp(`(?<!\\\\)(${keywords.join('
 const specialRegex = new RegExp(`(?<!{|"|>|\\w|\\\\)(${specials.join('|')})(?![\\w}])`, 'g');
 const colorRegex = /(?<!{){(?!{)([^;|}]*)[^}]*[;|]([^}]*)}/g; // /\{color:([^}]+)}(.*){\/color}/g;
 const highlightRegex = /(?<!{){(?!{)([^|}]+)}/g;
-const commandRegex = /{{([^}]*)}}/g;
+const commandRegex = /{{([^{}]*)}}/g;
 
 const styles = {
   tropical: 'tropical',
@@ -62,17 +62,23 @@ const classes = {
 };
 
 export function getHTMLDescription(description = '') {
-  return description
+  const escaped = description
     .replaceAll('&', '&amp;')
     .replaceAll('"', '&quot;')
     .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replace(commandRegex, (_, $1) => process($1))
+    .replaceAll('>', '&gt;');
+  return processCommands(escaped)
     .replace(underlineRegex.value, (_, $1, $2) => `<span class="underline">${$2 || $1}</span>`)
     .replace(colorRegex, (_, $1, $2) => `<span style="color:${$1}">${$2}</span>`)
     .replace(specialRegex, (_, $1) => `<span class="${getClass($1)}">${$1}</span>`)
     .replace(highlightRegex, (_, $1) => `<span class="cardName">${$1}</span>`)
     .replaceAll('\\', '');
+}
+
+/** @param {string} text */
+function processCommands(text) {
+  const result = text.replace(commandRegex, (_, $1) => process($1));
+  return result === text ? result : processCommands(result);
 }
 
 function process(text = '') {

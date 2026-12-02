@@ -36,6 +36,23 @@ describe('getHTMLDescription', () => {
     });
   });
 
+  describe('nested commands', () => {
+    it('renders commands inside commands', () => {
+      expect(getHTMLDescription('{{switch|Gain {{stats|+1|+1}}|left}}'))
+        .toBe('<span class="switchLeft">Gain +<span class="attack">1</span>/+<span class="health">1</span></span>');
+    });
+
+    it('renders styled card names inside a switch', () => {
+      expect(getHTMLDescription('{{switch|a {{style|PATIENCE|Spider}}|right}}'))
+        .toBe('<span class="switchRight">a <span class="PATIENCE">Spider</span></span>');
+    });
+
+    it('formats keywords and specials inside nested commands', () => {
+      expect(getHTMLDescription('{{switch|Gain Taunt and +2 ATK|left}}'))
+        .toBe('<span class="switchLeft">Gain <span class="underline">Taunt</span> and +2 <span class="attack">ATK</span></span>');
+    });
+  });
+
   it('reads the game switch syntax', () => {
     expect(getHTMLDescription('{{SWITCH_LEFT:1|a monster}}'))
       .toBe('<span class="switchLeft">a monster</span>');
