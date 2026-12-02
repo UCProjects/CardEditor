@@ -120,18 +120,16 @@ export default class Select extends EventEmitter {
       if (emit) this.close();
       return;
     }
-    if (!this.options.includes(opt)) {
-      this.#currentValue = '';
-      return;
-    }
-    this.#currentValue = opt;
-    this.#input.value = this.#getLabel(opt);
+    const valid = this.options.includes(opt);
+    this.#currentValue = valid ? opt : '';
+    this.#input.value = valid ? this.#getLabel(opt) : '';
     this.#list.querySelectorAll('[data-value]').forEach((e) => {
       const { value } = e.dataset;
-      const selected = opt === value;
+      const selected = valid && opt === value;
       e.setAttribute('aria-selected', selected ? 'true' : 'false');
       e.classList.toggle('selected', selected);
     });
+    if (!valid) return;
     if (emit) {
       this.emit('change', opt);
       this.close();
