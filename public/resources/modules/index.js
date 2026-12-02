@@ -14,6 +14,7 @@ const preloads = [
   images,
   loadStorage(),
   stylesReady(),
+  document.fonts.load("1em 'DTM-Mono'"),
 ];
 
 function ready() {
