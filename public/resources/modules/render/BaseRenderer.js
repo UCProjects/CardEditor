@@ -220,6 +220,8 @@ export default class BaseRenderer extends EventEmitter {
     this.name();
   }
 
+  load() {}
+
   unload() {
     this.container.remove();
   }

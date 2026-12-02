@@ -18,8 +18,19 @@ const determinationEffect = 'Determination';
 export default class CardRenderer extends Renderer {
   #abortController;
 
+  #fitObserver = new ResizeObserver(() => this.#fitText());
+
   constructor(...args) {
     super(...args);
+    this.load();
+  }
+
+  load() {
+    if (this.#abortController && !this.#abortController.signal.aborted) return;
+    const card = this.query('.card');
+    this.#fitObserver.unobserve(card);
+    this.#fitObserver.observe(card);
+    const reloaded = Boolean(this.#abortController);
     this.#abortController = new AbortController();
     const { signal } = this.#abortController;
     if (!this.element.isSpell()) {
@@ -32,7 +43,7 @@ export default class CardRenderer extends Renderer {
       this.name();
       this.description();
     }, { signal });
-    new ResizeObserver(() => this.#fitText()).observe(this.query('.card'));
+    if (reloaded) this.render();
   }
 
   #fitText() {

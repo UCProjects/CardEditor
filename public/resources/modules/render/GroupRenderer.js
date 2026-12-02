@@ -86,6 +86,7 @@ export default class GroupRenderer extends Renderer {
 
   /** @param {import('./BaseRenderer.js').default} render */
   #addElementEvents(render) {
+    render.load();
     render.addMenu();
     elementBindings.get(render)?.abort();
     const archivedController = new AbortController();
