@@ -32,6 +32,13 @@ export default class CardRenderer extends Renderer {
       this.name();
       this.description();
     }, { signal });
+    new ResizeObserver(() => this.#fitText()).observe(this.query('.card'));
+  }
+
+  #fitText() {
+    const gameText = settings.enabled(Settings.GameTextSize);
+    resize(this.query('.description'), { size: gameText ? 12 : 12.8 });
+    resize(this.query('.card > .name'), { height: false, size: gameText ? 12 : 16 });
   }
 
   /** @type {import('../elements/CardElement.js').default} */
