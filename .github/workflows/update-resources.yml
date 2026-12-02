@@ -30,6 +30,10 @@ jobs:
         run: node scripts/downloadResources.js
         env:
           ALL_PROXY: socks5h://100.115.6.118:1080
+      - name: Build vanilla cards
+        run: node scripts/downloadVanilla.js
+        env:
+          ALL_PROXY: socks5h://100.115.6.118:1080
       - name: Commit and push
         id: push
         uses: ./.github/actions/commit-push

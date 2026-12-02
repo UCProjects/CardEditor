@@ -1,0 +1,25 @@
+#vanilla .select-field {
+  border: 2px solid var(--border);
+  border-radius: 10px;
+}
+
+#vanilla .select-field button {
+  padding: 0 12px;
+  font: normal 24px/1 'Material Icons';
+  color: var(--muted);
+  background: none;
+  border: none;
+}
+
+#vanilla .select-field button:hover {
+  color: var(--accent-hi);
+  background: none;
+}
+
+#vanilla .select-list {
+  max-height: min(360px, 50dvh);
+}
+
+#vanilla .select-list li[data-value] div {
+  align-items: center;
+}

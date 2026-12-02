@@ -43,7 +43,7 @@
 
 .group .content .buttons button {
   padding: 10px;
-  margin: 10px;
+  margin: 7px 10px;
   background: none;
   border: 2px solid var(--border);
   border-radius: 8px;

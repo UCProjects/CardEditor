@@ -4,6 +4,7 @@ import { Elements } from '../elements/types.js';
 import editor from '../editor/editor.js';
 import { tryOrErrorSync } from '../toast/index.js';
 import { loadStyle } from '../utils/funcs.js';
+import pickVanilla from '../vanilla/index.js';
 
 loadStyle('/resources/styles/group.css');
 
@@ -136,5 +137,9 @@ export default class GroupRenderer extends Renderer {
     this.query('.buttons button.monster').addEventListener('click', () => this.emit(Elements.Card, true));
     this.query('.buttons button.spell').addEventListener('click', () => this.emit(Elements.Card));
     this.query('.buttons button.text').addEventListener('click', () => this.emit(Elements.Text));
+    this.query('.buttons button.vanilla').addEventListener('click', async () => {
+      const card = await pickVanilla();
+      if (card) this.#newElement(init(card));
+    });
   }
 }
