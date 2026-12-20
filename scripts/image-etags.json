@@ -541,6 +541,7 @@
   "/images/cards/Muffets_Pet.png": "\"341f985ba36706799cc7a1a239be28f2\"",
   "/images/cards/Multi_Shot.png": "\"1d9a149708879c52cb7b95f4b96b789a\"",
   "/images/cards/Mushroom_Dance.png": "\"43cc692fd980402d8170e2a75d8243cd\"",
+  "/images/cards/Muttler_Tombstone.png": "\"8c86d17fe13dfd5f2380a2391f848eab\"",
   "/images/cards/Mystery_Machine.png": "\"afbefb3299d99e7cdbabc1e728ee7b0a\"",
   "/images/cards/Nacarat_Jester.png": "\"b6a732529d298435df7017f14f6fa8af\"",
   "/images/cards/Napstablook.png": "\"186f6c3f0846d2d1fb7254ef75fcf6f0\"",
@@ -887,6 +888,7 @@
   "/images/cards/Totemic_Guard.png": "\"b1da8d62d8627ec034ff074c388b3c85\"",
   "/images/cards/Tough_Body.png": "\"6709915c40c4ce9b5f80a46ceb9c3932\"",
   "/images/cards/Town_Hall_Guy.png": "\"449b2d2a7a54d0ec954e0e7dca567125\"",
+  "/images/cards/Town_Hall_Hand.png": "\"3ec9d97c8ce011fa2699eb18c4df1722\"",
   "/images/cards/Toxic_Cloud.png": "\"e72e69ea187fb14b83a4af53b767a7f6\"",
   "/images/cards/Toxic_Spores.png": "\"453f4fb487836ce3e923881227806d7b\"",
   "/images/cards/Toy_Block.png": "\"0f3246104ef61bd904ca5d34b772e1b6\"",
@@ -1012,12 +1014,12 @@
   "/images/powers/BonusAtk.png": "\"d22b6d9a424ddb0f56cf0a06319b706b\"",
   "/images/powers/BonusCost.png": "\"f98a65edbbc3f6fcc3693cc17798f26a\"",
   "/images/powers/BonusHp.png": "\"d02d2f1aa7d6a2804bbd8c3f81394713\"",
-  "/images/powers/Box.png": "\"4c336324f0ea06ec852c780b94b2d725\"",
+  "/images/powers/Box.png": "\"0b8e6a924124455d999cb3eb24233591\"",
   "/images/powers/Bullseye.png": "\"afe5610c7d5df06fb7f99cd03fc03fc8\"",
   "/images/powers/Burn.png": "\"efeb1738556ddc698afd3b283f923d67\"",
   "/images/powers/Candy.png": "\"5e8eb17e0bb9a1219917c4ae5b1fa50f\"",
   "/images/powers/Charge.png": "\"c4d472241b6232d3515ba71876708879\"",
-  "/images/powers/Created.png": "\"8f34f80b0f6eb9de802dea83b6a44e18\"",
+  "/images/powers/Created.png": "\"37b08f72d14faacc187b46b1690aa3ca\"",
   "/images/powers/Darkspawn.png": "\"d1cd4290179dcc4b5898b6a621c2816d\"",
   "/images/powers/Determination.png": "\"3b7dba96e003d91eb542bc3077ecf12e\"",
   "/images/powers/Disarmed.png": "\"bdba701e12972345dcfdcb77be3499c7\"",
@@ -1039,5 +1041,5 @@
   "/images/powers/Taunt.png": "\"931fcd34b6a997d3df70b906d9ee940b\"",
   "/images/powers/Transparency.png": "\"adbdacd9331f06db99eb705f97c7b8cf\"",
   "/images/powers/Underevent2024.png": "\"60e2041b3f1ee9e6a9dd47e0ffc5a0b7\"",
-  "/images/powers/Wanted.png": "\"ca2255dcd7a597701b275f5262ba95a1\""
+  "/images/powers/Wanted.png": "\"9d5637a2ae71d009d15a12c2b6c290e3\""
 }
